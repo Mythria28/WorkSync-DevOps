@@ -1,0 +1,23 @@
+services:
+  worksync-backend:
+    build:
+      context: ..
+      dockerfile: docker/backend.Dockerfile
+    environment:
+      PORT: 5000
+      MONGO_URI: ${MONGO_URI:?Set MONGO_URI in root .env}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in root .env}
+      CLIENT_URL: http://localhost:8080
+    ports: ["5000:5000"]
+    volumes: ["worksync_uploads:/app/uploads"]
+    restart: unless-stopped
+  worksync-frontend:
+    build:
+      context: ..
+      dockerfile: docker/frontend.Dockerfile
+      args: { VITE_API_URL: /api }
+    depends_on: [worksync-backend]
+    ports: ["8080:80"]
+    restart: unless-stopped
+volumes:
+  worksync_uploads:

@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: worksync-backend, namespace: worksync }
+spec:
+ replicas: 1
+ selector: { matchLabels: { app: worksync-backend } }
+ template:
+  metadata: { labels: { app: worksync-backend } }
+  spec:
+   containers:
+    - name: backend
+      image: worksync-backend:dev
+      imagePullPolicy: IfNotPresent
+      ports: [{ containerPort: 5000 }]
+      env:
+       - { name: PORT, value: "5000" }
+       - name: MONGO_URI
+         valueFrom: { secretKeyRef: { name: worksync-secrets, key: mongo-uri } }
+       - name: JWT_SECRET
+         valueFrom: { secretKeyRef: { name: worksync-secrets, key: jwt-secret } }
+       - { name: CLIENT_URL, value: "http://localhost:30080" }
+      volumeMounts: [{ name: uploads, mountPath: /app/uploads }]
+   volumes:
+    - name: uploads
+      persistentVolumeClaim: { claimName: worksync-uploads }

@@ -1,0 +1,4 @@
+import React from "react";
+export default function ProjectForm({ projectForm, setProjectForm, createProject }) {
+ return <section className="panel form-panel"><h2>Project information</h2><form onSubmit={createProject}><label>Project title<input required value={projectForm.title} onChange={e=>setProjectForm({...projectForm,title:e.target.value})}/></label><label>Description<textarea required rows="4" value={projectForm.description} onChange={e=>setProjectForm({...projectForm,description:e.target.value})}/></label><div className="two"><label>Budget (₹)<input required type="number" min="0" value={projectForm.budget} onChange={e=>setProjectForm({...projectForm,budget:e.target.value})}/></label><label>Deadline<input type="date" value={projectForm.deadline} onChange={e=>setProjectForm({...projectForm,deadline:e.target.value})}/></label></div><button>Publish project</button></form></section>;
+}

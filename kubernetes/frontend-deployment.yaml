@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: worksync-frontend, namespace: worksync }
+spec:
+ replicas: 1
+ selector: { matchLabels: { app: worksync-frontend } }
+ template:
+  metadata: { labels: { app: worksync-frontend } }
+  spec:
+   containers:
+    - name: frontend
+      image: worksync-frontend:dev
+      imagePullPolicy: IfNotPresent
+      ports: [{ containerPort: 80 }]
